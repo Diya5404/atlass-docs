@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLASS — Project Documentation</title>
+  <meta name="description" content="Official public documentation for ATLASS: Automated Threat Lifecycle, Assessment, AI Security Gateway, Secure Wrapper, and Professional VAPT Reporting platform." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation">☰</button>
+      <a class="brand" href="#overview">
+        <span class="brand-badge">ATLASS</span>
+        <span class="brand-sub">Documentation</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <input id="doc-search" type="search" placeholder="Search documentation sections (e.g., Nuclei, OSV, Ollama, VAPT, RBAC)…" aria-label="Search documentation" />
+    </div>
+    <div class="topbar-right">
+      <button id="theme-btn" class="btn-ghost" title="Switch light/dark theme">☀ Light</button>
+      <a class="btn-primary" href="https://github.com/Diya5404/atlass-docs" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group">
+        <div class="nav-title">Getting Started</div>
+        <a href="#overview" class="nav-link active">Overview &amp; Capabilities</a>
+        <a href="#architecture" class="nav-link">Microservices Architecture</a>
+        <a href="#quickstart" class="nav-link">Quick Start &amp; Deployment</a>
+        <a href="#roles" class="nav-link">Roles &amp; RBAC Matrix</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Core Platform Modules</div>
+        <a href="#scanners" class="nav-link">Scanners &amp; Assessments</a>
+        <a href="#ai-gateway" class="nav-link">AI Gateway &amp; Offline AI</a>
+        <a href="#secure-wrapper" class="nav-link">Secure Wrapper &amp; Vault</a>
+        <a href="#vapt-reporting" class="nav-link">Professional VAPT Reports</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">API, Security &amp; Verification</div>
+        <a href="#api-security" class="nav-link">API Reference &amp; Hardening</a>
+        <a href="#verification" class="nav-link">Verification &amp; Test Results</a>
+        <a href="#manuals" class="nav-link">Complete Manuals Library</a>
+      </div>
+    </aside>
+
+    <main class="content" id="main-content">
+      <section id="overview" class="doc-section hero">
+        <div class="pill">Multi-Tenant Security &amp; AI Governance Platform</div>
+        <h1>ATLASS Documentation</h1>
+        <p class="lead">
+          <strong>ATLASS</strong> (<em>Automated Threat Lifecycle, Assessment &amp; Security Services</em>) unifies
+          penetration-testing operations, vulnerability lifecycle tracking, centralized secrets &amp; token protection,
+          and an inspecting AI Security Gateway on one tenant-isolated, audit-logged foundation.
+        </p>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>🔍 Penetration Testing Ops</h3>
+            <p>Scope assets with explicit written authorizations, run Nmap, Nuclei, OWASP ZAP, TLS/HTTP, and OSV dependency scans, and track findings to retest closure.</p>
+          </div>
+          <div class="card">
+            <h3>🛡️ AI Security Gateway</h3>
+            <p>Supports Groq Cloud, OpenAI-compatible, Anthropic, and 100% offline Ollama (<code>llama3.2:latest</code>) with prompt-injection, PII/secret redaction, and dual-approver tools.</p>
+          </div>
+          <div class="card">
+            <h3>🔐 Secure Wrapper &amp; Vault</h3>
+            <p>AES-Fernet credential vault, SHA-256 hashed scoped tokens (<code>atl_tok_...</code>) with rate/IP/quota limits, secret scanners, and immutable audit logs.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Client-Ready VAPT Reports</h3>
+            <p>12-section PDF deliverables and 23-column XLSX <em>Technical Findings</em>, grouped deduplication, severity normalization, CSV, and JSON exports.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="doc-section">
+        <h2>Microservices Architecture</h2>
+        <p>ATLASS runs as an 8-service containerized stack with strict network separation (<code>internal</code> vs <code>scan</code>), non-root execution, read-only root filesystems where applicable, and PostgreSQL Row-Level Security (RLS).</p>
+
+        <div class="arch-box">
+          <svg viewBox="0 0 860 320" role="img" aria-label="ATLASS Microservices Architecture Diagram" class="arch-svg">
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#58a6ff" />
+              </marker>
+            </defs>
+            <rect x="20" y="120" width="145" height="72" rx="10" class="node" />
+            <text x="92" y="150" class="node-title">Browser SPA</text>
+            <text x="92" y="170" class="node-sub">React 18 + TS</text>
+
+            <rect x="205" y="120" width="145" height="72" rx="10" class="node" />
+            <text x="277" y="150" class="node-title">atlass-web</text>
+            <text x="277" y="170" class="node-sub">Nginx :8080 (CSP)</text>
+
+            <rect x="390" y="120" width="160" height="72" rx="10" class="node node-accent" />
+            <text x="470" y="150" class="node-title">atlass-api</text>
+            <text x="470" y="170" class="node-sub">FastAPI / Gunicorn :8000</text>
+
+            <rect x="610" y="25" width="220" height="62" rx="10" class="node" />
+            <text x="720" y="52" class="node-title">atlass-postgres</text>
+            <text x="720" y="70" class="node-sub">PostgreSQL 16 + RLS + Audit Chain</text>
+
+            <rect x="610" y="125" width="220" height="62" rx="10" class="node" />
+            <text x="720" y="152" class="node-title">atlass-redis &amp; beat</text>
+            <text x="720" y="170" class="node-sub">Broker, Rate Limits &amp; Scheduler</text>
+
+            <rect x="610" y="225" width="220" height="72" rx="10" class="node" />
+            <text x="720" y="252" class="node-title">atlass-worker &amp; scanners</text>
+            <text x="720" y="270" class="node-sub">Nmap · Nuclei · ZAP · OSV · Ollama</text>
+
+            <line x1="165" y1="156" x2="198" y2="156" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="350" y1="156" x2="383" y2="156" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="550" y1="138" x2="603" y2="62" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="550" y1="156" x2="603" y2="156" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="550" y1="176" x2="603" y2="255" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Technology</th><th>Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>web</code></td><td>Nginx</td><td>Serves React production bundle, enforces static security headers &amp; blocks dotfiles/<code>.map</code>/source artifacts, proxies <code>^~ /api/</code> to FastAPI.</td></tr>
+              <tr><td><code>api</code></td><td>FastAPI + Gunicorn</td><td>Authentication, RBAC/tenant RLS scoping, AI Security Gateway, Secure Wrapper vault/tokens, self-hosted Swagger UI (<code>/api/v1/docs</code>).</td></tr>
+              <tr><td><code>postgres</code></td><td>PostgreSQL 16</td><td>Persistent multi-tenant storage with Row-Level Security (RLS) and append-only triggers protecting <code>audit_logs</code>.</td></tr>
+              <tr><td><code>redis</code></td><td>Redis 7</td><td>Celery task broker, distributed API/AI rate limiting (fails closed on AI gateway if unreachable), and Beat scheduling.</td></tr>
+              <tr><td><code>worker</code> / <code>beat</code></td><td>Celery</td><td>Executes Nmap, Nuclei, OWASP ZAP, TLS/HTTP, OSV scans, VAPT PDF/XLSX generation, webhook deliveries, and scheduled token expiry sweeps.</td></tr>
+              <tr><td><code>zap</code> / <code>ollama</code></td><td>OWASP ZAP · Ollama</td><td>Managed OWASP ZAP daemon (<code>v2.17.1</code>) for web scanning and offline local Ollama engine (<code>llama3.2:latest</code>) for air-gapped AI analysis.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="quickstart" class="doc-section">
+        <h2>Quick Start &amp; Deployment Modes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mode (<code>ATLASS_DEPLOYMENT_MODE</code>)</th><th>Tenants</th><th>Private-Network Targets &amp; Local AI</th><th>Intended Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>standalone</code> (default)</td><td>Exactly one</td><td>Allowed</td><td>Single organization or local lab; simplest setup.</td></tr>
+              <tr><td><code>onprem</code></td><td>Multi-tenant</td><td>Allowed (configurable)</td><td>Enterprise self-hosted deployments with internal targets &amp; Ollama/vLLM.</td></tr>
+              <tr><td><code>saas</code></td><td>Multi-tenant</td><td>Blocked (HTTPS required)</td><td>Hosted multi-tenant SaaS with SSRF private-network blocking enforced.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Docker Compose Launch</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="cmd-compose">Copy</button>
+          <pre><code id="cmd-compose">cp .env.example .env
+# Generate 48-byte keys for SECRET_KEY, ENCRYPTION_KEY, AUDIT_HMAC_KEY, POSTGRES_PASSWORD, REDIS_PASSWORD:
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+
+docker compose up -d --build
+docker compose run --rm api python -m app.cli create-super-admin --email admin@example.com
+docker compose run --rm api python -m app.cli create-tenant --name "My Organization" --admin-email security@example.com</code></pre>
+        </div>
+        <p class="note">
+          <strong>Bootstrap Password Policy:</strong> Passwords must be &ge; 12 characters with upper, lower, digit, and symbol characters,
+          and must not contain the email local-part before <code>@</code>. On Windows, <code>requirements.bat</code> automates Docker checks,
+          frontend compilation, service startup, Nuclei template initialization, and local Ollama provisioning.
+        </p>
+      </section>
+
+      <section id="roles" class="doc-section">
+        <h2>Roles &amp; RBAC Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Capability</th><th><code>super_admin</code></th><th><code>tenant_admin</code></th><th><code>user</code></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Manage Organizations (Tenants) &amp; Platform Settings</td><td>✅ Full</td><td>❌</td><td>❌</td></tr>
+              <tr><td>Platform AI Baseline Policies &amp; Platform Audit Verification</td><td>✅ Full</td><td>❌</td><td>❌</td></tr>
+              <tr><td>Manage Tenant Users, Roles &amp; Authorizations (incl. intrusive)</td><td>❌ (Support consent only)</td><td>✅ Full</td><td>❌</td></tr>
+              <tr><td>Manage Assets, Run Safe/Standard Assessments &amp; View Findings</td><td>❌</td><td>✅ Full</td><td>✅ Full</td></tr>
+              <tr><td>Approve High-Risk AI Tool Requests (<code>http_get</code>, dual-control)</td><td>❌</td><td>✅ Second Approver Only</td><td>❌ Denied (403)</td></tr>
+              <tr><td>Manage Vault Secrets, API Tokens &amp; Webhooks</td><td>Vault/Platform Admin</td><td>✅ Full (Tenant)</td><td>Read-only metadata</td></tr>
+              <tr><td>Generate &amp; Download VAPT Reports (PDF, XLSX, CSV, JSON)</td><td>❌</td><td>✅ Full</td><td>✅ Own reports</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="scanners" class="doc-section">
+        <h2>Scanners &amp; Assessments</h2>
+        <p>Every scan requires a registered <strong>Asset</strong> and an active time-bounded <strong>Authorization</strong>. Assessments track per-job status and cleanly finalize to <code>completed</code> or <code>completed_with_errors</code> at <code>100%</code> without stalling when individual jobs fail.</p>
+        <ul>
+          <li><strong>Nmap Discovery:</strong> Port and service enumeration with strict target/port argument validation.</li>
+          <li><strong>Nuclei (<code>v3.4.10</code> + <code>v10.5.4</code> templates):</strong> 14,964 pre-installed templates under <code>/data/nuclei-templates</code> with bundled <code>/opt/nuclei-templates</code> fallback, stdout/stderr capture, and clear 0-finding vs error distinction.</li>
+          <li><strong>OWASP ZAP (<code>v2.17.1</code>):</strong> Containerized daemon supporting passive checks (<code>safe</code> profile) and active scans (<code>standard</code> / <code>intrusive</code> profiles).</li>
+          <li><strong>TLS &amp; HTTP Security Headers:</strong> Certificate inspection and HTTP security header analysis (HSTS, CSP, X-Frame-Options, etc.).</li>
+          <li><strong>Dependency Scanner (OSV):</strong> Parses <code>requirements*.txt</code>, <code>package-lock.json</code>, <code>poetry.lock</code>, <code>Pipfile.lock</code>, <code>Cargo.lock</code>, <code>go.mod</code>, <code>composer.lock</code>, and <code>yarn.lock</code> against <code>api.osv.dev</code> (or an internal air-gapped mirror), distinguishing vulnerable packages, clean packages, and unsupported manifest formats.</li>
+          <li><strong>External Importers &amp; Email Breach Intelligence:</strong> Import Nmap XML, Nuclei JSONL, OWASP ZAP JSON, Trivy JSON, or SARIF files, or check exposed accounts via XposedOrNot.</li>
+        </ul>
+      </section>
+
+      <section id="ai-gateway" class="doc-section">
+        <h2>AI Security Gateway &amp; Offline AI</h2>
+        <p>ATLASS protects LLM interactions across cloud providers (Groq, OpenAI-compatible, Anthropic) and local air-gapped inference (Ollama <code>llama3.2:latest</code>).</p>
+        <ul>
+          <li><strong>Inspection Pipeline:</strong> Authenticates caller &amp; model role permissions &rarr; enforces Redis rate limits (fails closed) &rarr; scans prompts &amp; retrieved documents for prompt injection, jailbreaks, secrets, and PII &rarr; applies versioned baseline + platform + tenant JSON policies &rarr; forwards sanitized payloads &rarr; inspects responses (incl. refusal &amp; exfiltration checks).</li>
+          <li><strong>Interactive AI Summary Analyst:</strong> Accessible from the global top bar across <em>Overview</em>, <em>Findings</em>, <em>Assessments</em>, <em>Breaches</em>, <em>AI Threats</em>, <em>Remediation</em>, and <em>Audit Trail</em>, with runtime model switching between Auto, Groq Cloud, and Offline Ollama.</li>
+          <li><strong>Two-Approver High-Risk Tool Governance:</strong> Tools like <code>http_get</code> require <code>tenant:settings</code> permission, host allowlist membership (<code>tool_http_allowed_hosts</code>), private/cloud-metadata IP rejection, and approval by a <strong>second distinct administrator</strong> (<code>decided_by != requested_by</code>). Executed atomically once with full audit logging.</li>
+        </ul>
+      </section>
+
+      <section id="secure-wrapper" class="doc-section">
+        <h2>Centralized Secure Wrapper, Token Vault &amp; Redaction</h2>
+        <ul>
+          <li><strong>Encrypted Secret Vault:</strong> Credentials (database URIs, SSH credentials, LLM API keys, SMTP secrets) are encrypted at rest with AES-Fernet derived from <code>ATLASS_ENCRYPTION_KEY</code>. API list views return masked previews only; secret reveals require authorization and emit audit events.</li>
+          <li><strong>Managed API Tokens (<code>atl_tok_...</code>):</strong> High-entropy cryptographically random tokens stored exclusively as SHA-256 hashes. Raw secrets are shown once at mint time. Supports scope checks, CIDR/IP allowlists, per-minute rate limits, usage quotas, rotation, and emergency bulk revocation.</li>
+          <li><strong>Centralized Secret Redaction &amp; Scanning:</strong> Scans approved directories, database configs, and LLM settings for exposed credentials while scrubbing secrets from logs, scan outputs, AI previews, and generated VAPT reports via <code>redact_secrets()</code>.</li>
+          <li><strong>Tamper-Evident Audit Chain:</strong> Every security-relevant action is chained with HMAC-SHA256 in PostgreSQL (protected against modification/deletion) and verifiable via <code>python -m app.cli verify-audit</code>.</li>
+        </ul>
+      </section>
+
+      <section id="vapt-reporting" class="doc-section">
+        <h2>Professional VAPT Reporting &amp; Exports</h2>
+        <p>Reports generate asynchronously from a single consistent database snapshot shared identically across <strong>PDF</strong>, <strong>XLSX</strong>, <strong>CSV</strong>, and <strong>JSON</strong> exports.</p>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>12-Section PDF Report</h3>
+            <p>Editable Cover Page &amp; Document Control, Executive Summary (no top-15 cutoff), Scope &amp; Authorizations, Methodologies, Tools &amp; Versions, Normalized vs Scanner Severity, 14-row Technical Findings (explicitly distinguishing manual vs scanner-only findings), Positive Security Controls, SLA Remediation Roadmap, Conclusion, and Appendices A–D.</p>
+          </div>
+          <div class="card">
+            <h3>Multi-Sheet Excel (XLSX)</h3>
+            <p>Includes <code>Summary</code>, 23-column <code>Technical Findings</code> (with auto-filter &amp; frozen headers), <code>Grouped Findings</code> (intelligent deduplication preserving every URL/parameter/finding ID), <code>Remediation Roadmap</code>, <code>Scope &amp; Tools</code>, <code>By asset</code>, <code>OWASP Top 10</code>, plus conditional <code>Trend</code>, <code>Historical Comparison</code>, and <code>Overdue</code> sheets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="api-security" class="doc-section">
+        <h2>API Reference &amp; Security Hardening</h2>
+        <ul>
+          <li><strong>Self-Hosted OpenAPI &amp; Swagger UI:</strong> Interactive documentation served at <code>/api/v1/docs</code> backed by local Swagger UI assets (<code>/api/v1/docs/assets/*</code>, <code>/api/v1/docs/swagger-init.js</code>) and <code>/api/v1/openapi.json</code> under strict <code>DOCS_CSP</code> (<code>script-src 'self'</code>, zero external CDNs).</li>
+          <li><strong>Reverse Proxy &amp; Bundle Hardening:</strong> Nginx uses <code>location ^~ /api/</code> so API schemas serve cleanly while dotfiles, <code>.map</code> source maps, and config files return <code>404</code>. Single authoritative CSP headers per route (zero duplicates).</li>
+          <li><strong>Session &amp; Validation Defenses:</strong> <code>HttpOnly</code> + <code>SameSite</code> cookies with <code>X-CSRF-Token</code> enforcement, CSV formula neutralization (<code>_csv_safe</code>), parameterized SQLAlchemy queries, and SSRF DNS pinning.</li>
+        </ul>
+      </section>
+
+      <section id="verification" class="doc-section">
+        <h2>Verification &amp; Quality Assurance Summary</h2>
+        <div class="stats-row">
+          <div class="stat-pill"><span class="stat-num">93 / 93</span><span class="stat-lbl">Automated Backend Tests Passed (0 Failed, 0 Skipped)</span></div>
+          <div class="stat-pill"><span class="stat-num">1,109</span><span class="stat-lbl">HMAC-SHA256 Audit Chain Records Verified Intact</span></div>
+          <div class="stat-pill"><span class="stat-num">11 / 11</span><span class="stat-lbl">Review Items (ATLASS-01 – ATLASS-11) Closed</span></div>
+          <div class="stat-pill"><span class="stat-num">0</span><span class="stat-lbl">Console / CSP Errors in Playwright UI Walkthrough</span></div>
+        </div>
+        <p>Live demonstrations verified end-to-end against controlled local lab targets and official OSV vulnerability feeds: partial-failure finalization (<code>completed_with_errors</code> at 100%), Nuclei template detection + 0-finding distinction, OSV multi-manifest scanning (48 advisories detected, clean package distinguished, unsupported formats rejected), two-approver <code>http_get</code> Tests A–F, and exact count parity across JSON/CSV/XLSX/PDF exports.</p>
+      </section>
+
+      <section id="manuals" class="doc-section">
+        <h2>Complete Manuals Library</h2>
+        <p>Select any full sanitized project document below to view it directly inside this page or open the raw Markdown file:</p>
+        <div class="manual-tabs" role="tablist">
+          <button class="tab-btn active" data-doc="docs/USER_MANUAL.md">User &amp; Admin Manual</button>
+          <button class="tab-btn" data-doc="docs/OPERATIONS_MANUAL.md">Operations &amp; Architecture Manual</button>
+          <button class="tab-btn" data-doc="docs/TECHNICAL_GUIDE.md">Technical &amp; Setup Guide</button>
+          <button class="tab-btn" data-doc="docs/VERIFICATION_REPORT.md">Verification &amp; Security Report</button>
+        </div>
+        <div class="viewer-bar">
+          <span id="viewer-filename">docs/USER_MANUAL.md</span>
+          <a id="viewer-raw-link" href="docs/USER_MANUAL.md" target="_blank" rel="noopener noreferrer">Open Raw Markdown ↗</a>
+        </div>
+        <article id="md-viewer" class="md-viewer">Loading document…</article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>ATLASS Project Documentation &middot; Published on GitHub Pages (<a href="https://github.com/Diya5404/atlass-docs" target="_blank" rel="noopener noreferrer">Diya5404/atlass-docs</a>)</p>
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>
