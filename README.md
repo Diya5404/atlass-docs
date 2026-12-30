@@ -12,7 +12,6 @@ Live public documentation portal for **ATLASS** (*Automated Threat Lifecycle, As
 | **User & Administrator Manual** | Step-by-step guide to starting ATLASS, user roles, assessments, AI Summary, Vault/Tokens, and MFA | [docs/USER_MANUAL.md](docs/USER_MANUAL.md) |
 | **Comprehensive Operations Manual** | Architecture diagrams, RBAC matrix, scanner execution workflows, AI Security Gateway pipeline, and troubleshooting | [docs/OPERATIONS_MANUAL.md](docs/OPERATIONS_MANUAL.md) |
 | **Technical & Deployment Guide** | Deployment modes (`standalone`, `onprem`, `saas`), Compose setup, environment variables, and backup/restore | [docs/TECHNICAL_GUIDE.md](docs/TECHNICAL_GUIDE.md) |
-| **Development & Security Verification Report** | Remediation tracker (`ATLASS-01`–`ATLASS-11`), live OSV/Nuclei/AI approval demonstrations, and 93/93 automated test results | [docs/VERIFICATION_REPORT.md](docs/VERIFICATION_REPORT.md) |
 
 ## Platform Highlights
 
