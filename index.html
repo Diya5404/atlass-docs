@@ -248,24 +248,23 @@ docker compose run --rm api python -m app.cli create-tenant --name "My Organizat
       </section>
 
       <section id="verification" class="doc-section">
-        <h2>Verification &amp; Quality Assurance Summary</h2>
+        <h2>Quality Assurance &amp; Security Posture</h2>
         <div class="stats-row">
-          <div class="stat-pill"><span class="stat-num">93 / 93</span><span class="stat-lbl">Automated Backend Tests Passed (0 Failed, 0 Skipped)</span></div>
-          <div class="stat-pill"><span class="stat-num">1,109</span><span class="stat-lbl">HMAC-SHA256 Audit Chain Records Verified Intact</span></div>
-          <div class="stat-pill"><span class="stat-num">11 / 11</span><span class="stat-lbl">Review Items (ATLASS-01 – ATLASS-11) Closed</span></div>
-          <div class="stat-pill"><span class="stat-num">0</span><span class="stat-lbl">Console / CSP Errors in Playwright UI Walkthrough</span></div>
+          <div class="stat-pill"><span class="stat-num">93 / 93</span><span class="stat-lbl">Automated Security &amp; Integration Tests Passing</span></div>
+          <div class="stat-pill"><span class="stat-num">HMAC-SHA256</span><span class="stat-lbl">Tamper-Evident Chained Audit Trail</span></div>
+          <div class="stat-pill"><span class="stat-num">Multi-Layer</span><span class="stat-lbl">Tenant RLS Isolation, CSP &amp; Secret Redaction</span></div>
+          <div class="stat-pill"><span class="stat-num">Dual-Control</span><span class="stat-lbl">Two-Approver High-Risk AI Tool Governance</span></div>
         </div>
-        <p>Live demonstrations verified end-to-end against controlled local lab targets and official OSV vulnerability feeds: partial-failure finalization (<code>completed_with_errors</code> at 100%), Nuclei template detection + 0-finding distinction, OSV multi-manifest scanning (48 advisories detected, clean package distinguished, unsupported formats rejected), two-approver <code>http_get</code> Tests A–F, and exact count parity across JSON/CSV/XLSX/PDF exports.</p>
+        <p>Automated testing and end-to-end validation cover assessment lifecycle state handling, Nuclei and OSV dependency scanning, dual-approver <code>http_get</code> controls, prompt-injection policies, and cross-format report parity across PDF, XLSX, CSV, and JSON exports.</p>
       </section>
 
       <section id="manuals" class="doc-section">
         <h2>Complete Manuals Library</h2>
-        <p>Select any full sanitized project document below to view it directly inside this page or open the raw Markdown file:</p>
+        <p>Select any public project manual below to view it directly inside this page or open the raw Markdown file:</p>
         <div class="manual-tabs" role="tablist">
           <button class="tab-btn active" data-doc="docs/USER_MANUAL.md">User &amp; Admin Manual</button>
           <button class="tab-btn" data-doc="docs/OPERATIONS_MANUAL.md">Operations &amp; Architecture Manual</button>
           <button class="tab-btn" data-doc="docs/TECHNICAL_GUIDE.md">Technical &amp; Setup Guide</button>
-          <button class="tab-btn" data-doc="docs/VERIFICATION_REPORT.md">Verification &amp; Security Report</button>
         </div>
         <div class="viewer-bar">
           <span id="viewer-filename">docs/USER_MANUAL.md</span>
